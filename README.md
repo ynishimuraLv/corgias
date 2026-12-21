@@ -9,6 +9,8 @@
 </div>
 
 [![DOI](https://zenodo.org/badge/961329653.svg)](https://doi.org/10.5281/zenodo.15583904)
+[![install with bioconda](https://img.shields.io/badge/install%20with-bioconda-brightgreen.svg)](https://anaconda.org/bioconda/corgias)
+[![Conda version](https://img.shields.io/conda/vn/bioconda/corgias.svg)](https://anaconda.org/bioconda/corgias)
 
 CORGIAS is a phylogenetic profiling tool for a large-scale dataset comprising of thousands and tens of thousands of orthologs and genomes. As co- and anti-correlated orthologs are expexted to be functionally related, CORGIAS can help functional annotation of orthologs, especially those showing no sequence similarity to functionally known genes.
 
@@ -23,6 +25,33 @@ CORGIAS is a phylogenetic profiling tool for a large-scale dataset comprising of
 ## Installation
 
 > **Note:** Python >=3.10, <3.13 is recommended. `ete3` is incompatible with Python 3.13+ (the `cgi` module was removed).
+
+### Bioconda (recommended)
+```bash
+conda install bioconda::corgias
+
+# or, to install into a dedicated environment
+conda create -n corgias -c conda-forge -c bioconda corgias
+conda activate corgias
+```
+
+This pulls in `pastml` and the other runtime dependencies for you. The Bioconda package is CPU-only; for GPU support, install with pip or from source as shown below.
+
+### Containers
+
+Container images are built automatically for every Bioconda release and are distributed via BioContainers and the Galaxy Project depot.
+
+```bash
+# Docker
+docker run --rm quay.io/biocontainers/corgias:1.2.0--pyhdfd78af_0-amd64 corgias --help
+
+# Singularity / Apptainer
+singularity run \
+    https://depot.galaxyproject.org/singularity/corgias%3A1.2.0--pyhdfd78af_0-amd64 \
+    corgias --help
+```
+
+Replace the tag with the build matching the release you want; available tags are listed on the [BioContainers quay.io repository](https://quay.io/repository/biocontainers/corgias?tab=tags).
 
 ### pip
 ```bash
