@@ -97,9 +97,9 @@ def transition_count2df(k: np.ndarray, og_names: list[str],  num_transition: np.
                              'num_change2':num_transition.flatten(), 'k':k.astype(np.int64), 'N':[N]*len(og_names)})
     else:
         indices = flatten_indices(k)
-        og_names = pl.DataFrame(og_names).with_row_count('index').select(
+        og_names = pl.DataFrame(og_names).with_row_index('index').select(
                 pl.col('index').cast(pl.Int64), pl.col('column_0').alias('OG'))
-        num_transition = pl.DataFrame(num_transition).with_row_count('index').select(
+        num_transition = pl.DataFrame(num_transition).with_row_index('index').select(
                     pl.col('index').cast(pl.Int64), pl.col('column_0').alias('num_transition'))
 
         indices = indices.join(

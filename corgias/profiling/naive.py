@@ -149,7 +149,7 @@ def naivecount2matrix(tt: NDArray[np.int64], tf: NDArray[np.int64],
                       ft: NDArray[np.int64], ff: NDArray[np.int64],
                       og_names: list[str]) -> pl.DataFrame:
     indices = flatten_indices(tt)
-    og_names = pl.DataFrame(og_names).with_row_count('index')
+    og_names = pl.DataFrame(og_names).with_row_index('index')
     og_names = og_names.with_columns(pl.col('index').cast(pl.Int64))
     og_names = og_names.rename({'column_0':'OG'})
     indices = indices.join(
