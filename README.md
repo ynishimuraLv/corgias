@@ -35,7 +35,33 @@ conda create -n corgias -c conda-forge -c bioconda corgias
 conda activate corgias
 ```
 
-This pulls in `pastml` and the other runtime dependencies for you. The Bioconda package is CPU-only; for GPU support, install with pip or from source as shown below.
+This pulls in `pastml` and the other runtime dependencies for you. The Bioconda package itself is CPU-only; see the next section to add GPU support to a conda environment.
+
+#### Adding GPU support to a conda environment (Linux + NVIDIA GPU)
+
+CuPy is not a dependency of the Bioconda package, so install it into the same environment afterwards. Nothing else needs to be configured: CORGIAS exposes the `--gpu` and `-nb/--num_blocks` options for the `naive`, `cotr` and `sev` methods as soon as `cupy` can be imported.
+
+```bash
+# Create an environment with corgias, then add CuPy from conda-forge
+conda create -n corgias-gpu -c conda-forge -c bioconda corgias
+conda activate corgias-gpu
+conda install -c conda-forge cupy "cuda-version=12"
+
+# Verify that the GPU backend is picked up
+python -c "import cupy; print(cupy.cuda.runtime.getDeviceCount())"
+corgias profiling --help | grep -- --gpu
+
+# Run a method with GPU acceleration
+corgias profiling -m naive -og samples/archaea_COG_table99.csv \
+                  -o naive_gpu.csv -c 4 --gpu -nb 4
+```
+
+Notes:
+
+- conda-forge's `cupy` ships the CUDA runtime libraries it needs, so only an NVIDIA driver supporting CUDA 12.x is required on the host; a system-wide CUDA toolkit installation is not.
+- GPU acceleration is Linux-only and applies to the `naive`, `cotr` and `sev` methods. On macOS `cupy` is unavailable, and `--gpu` is not shown in `corgias profiling --help`.
+- If a run fails with a GPU out-of-memory error, set or increase `-nb/--num_blocks` (e.g. `-nb 4`) so the matrices are processed in smaller blocks.
+- `mamba` can be substituted for `conda` in all of the commands above.
 
 ### Containers
 

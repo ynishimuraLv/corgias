@@ -110,7 +110,7 @@ corgias profiling -m sev -a primary_asr/ -a2 secondary_asr/ -t tree.nwk -o cross
 | `-nb, --num_blocks NUM_BLOCKS` | Number of blocks for GPU computation.                               |
 | `--test TEST`           | Number of orthologs to process in test mode.
 
-**Note:** `--gpu` and `--num_blocks` are available only when CORGIAS installed with `.[gpu]` and when selected methods is naive, cotr or sev.
+**Note:** `--gpu` and `--num_blocks` are available only when CuPy is installed (i.e. CORGIAS installed with `.[gpu]`, or `cupy` added to a conda environment) and when the selected method is naive, cotr or sev.
 
 ### Output
 Depending on the selected method, the output CSV file contains the following columns:
